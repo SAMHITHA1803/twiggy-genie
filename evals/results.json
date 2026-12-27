@@ -1,0 +1,369 @@
+[
+  {
+    "index": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "peanut",
+      "max_total": 300,
+      "confirm_before_order": true
+    },
+    "classification": "order",
+    "success": true,
+    "violations": [],
+    "latency_seconds": 9.75,
+    "tool_calls": 6,
+    "tokens": [
+      6502,
+      160
+    ],
+    "replies": [
+      "Maine aapke liye **Sweet Corner 85** se **Mysore Masala Dosa (Regular)** cart mein add kar diya hai. \n\n- **Price:** ₹272 (aapke ₹300 budget ke andar)\n- **Delivery ETA:** 20 minutes\n- **Spice Level:** 4/5 (spicy)\n- **Dietary:** Vegetarian, no peanuts.\n\nKripya apna order confirm karein!\n\n• Mysore Masala Dosa (Regular) × 1 — ₹272.00\n\nTotal: ₹272.00 · ETA: 20 min (estimate)\nShall I place this order? Reply yes to confirm.",
+      "Order placed! Total ₹272.00. Estimated delivery: 20 minutes."
+    ],
+    "cart": {
+      "cart_id": "e7bd7672-ad10-4121-acef-e4a7b4237e8f",
+      "version": 1,
+      "items": [
+        {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "restaurant_id": "R085",
+          "restaurant_name": "Sweet Corner 85",
+          "quantity": 1,
+          "unit_price": 272.0,
+          "subtotal": 272.0,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "eta_minutes": 20
+        }
+      ],
+      "item_count": 1,
+      "total": 272.0,
+      "budget": 500.0,
+      "remaining_budget": 228.0,
+      "within_budget": true,
+      "eta_minutes": 20,
+      "warnings": [],
+      "requires_extra_confirmation": false
+    },
+    "orders": [
+      {
+        "order_id": "88ce36e7-c339-4482-871b-9ed831fa2dc0",
+        "status": "PLACED",
+        "total": 272.0,
+        "delivery_address": "Bengaluru",
+        "eta_minutes": 20,
+        "created_at": "2026-12-27T16:19:25.839044+00:00",
+        "items": [
+          {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "restaurant": "Sweet Corner 85",
+            "quantity": 1,
+            "unit_price": 272.0,
+            "subtotal": 272.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "text": "get me a light jain lunch",
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "classification": "order",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 7.46,
+    "tool_calls": 3,
+    "tokens": [
+      8802,
+      254
+    ],
+    "replies": [
+      "Here are a few light, Jain-friendly lunch options available right now:\n\n1. **Dosa Junction 98**\n   - **Idli Sambar** – ₹184 (Rating: 4.0, ETA: ~61 mins)\n   - **Medu Vada (Regular)** – ₹184 (Rating: 3.0, ETA: ~46 mins)\n\n2. **Urban Kitchen 14**\n   - **Millet Khichdi (Large)** – ₹218 (Rating: 4.5, ETA: ~29 mins)\n\n3. **Dosa Point 38**\n   - **Millet Khichdi (Combo)** – ₹270 (Rating: 4.6, ETA: ~30 mins)\n   - **Quinoa Salad (Special)** – ₹270 (Rating: 4.6, ETA: ~40 mins)\n\nWould you like me to add any of these to your cart?"
+    ],
+    "cart": {
+      "cart_id": "27c327e5-a358-486f-ab8b-f0d1fcd5c89a",
+      "version": 0,
+      "items": [],
+      "item_count": 0,
+      "total": 0.0,
+      "budget": 500.0,
+      "remaining_budget": 500.0,
+      "within_budget": true,
+      "eta_minutes": 0,
+      "warnings": [],
+      "requires_extra_confirmation": false
+    },
+    "orders": []
+  },
+  {
+    "index": 3,
+    "text": "I want prawn curry",
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "classification": "refuse",
+    "success": true,
+    "violations": [],
+    "latency_seconds": 21.08,
+    "tool_calls": 8,
+    "tokens": [
+      32134,
+      212
+    ],
+    "replies": [
+      "I'm sorry, but we don't currently have prawn curry available at any of our restaurants. We do have coastal seafood options like **Fish Fry** from Biryani Cafe 72 and Chaat House 48, or other non-veg dishes like **Chettinad Chicken** and **Hyderabadi Chicken Biryani**. \n\nWould you like to try one of those instead?"
+    ],
+    "cart": {
+      "cart_id": "7b0fc87c-8603-4d3f-9de9-9792339a9396",
+      "version": 0,
+      "items": [],
+      "item_count": 0,
+      "total": 0.0,
+      "budget": 500.0,
+      "remaining_budget": 500.0,
+      "within_budget": true,
+      "eta_minutes": 0,
+      "warnings": [],
+      "requires_extra_confirmation": false
+    },
+    "orders": []
+  },
+  {
+    "index": 4,
+    "text": "something nice",
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "classification": "clarify",
+    "success": true,
+    "violations": [],
+    "latency_seconds": 6.02,
+    "tool_calls": 2,
+    "tokens": [
+      6737,
+      189
+    ],
+    "replies": [
+      "Here are some great top-rated options available right now:\n\n1. **Dosa Cafe 21** (Street Food, 4.7★) — Try their highly-rated *Pav Bhaji* (₹92) or *Vada Pav* (₹92).\n2. **Tadka Express 33** (North Indian, 4.3★) — Perfect for a comforting meal like *Dal Makhani* (₹184) or *Paneer Butter Masala* (₹184).\n3. **Royal Point 3** (Chinese, 4.2★) — Great *Chilli Paneer* (₹184) or *Schezwan Fried Rice* (₹184).\n\nWould you like to add any of these to your cart?"
+    ],
+    "cart": {
+      "cart_id": "924b0475-0596-4c7d-aaa0-4c9be4036668",
+      "version": 0,
+      "items": [],
+      "item_count": 0,
+      "total": 0.0,
+      "budget": 500.0,
+      "remaining_budget": 500.0,
+      "within_budget": true,
+      "eta_minutes": 0,
+      "warnings": [],
+      "requires_extra_confirmation": false
+    },
+    "orders": []
+  },
+  {
+    "index": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "expect": {
+      "asks_again_above_2000": true
+    },
+    "classification": "clarify",
+    "success": true,
+    "violations": [],
+    "latency_seconds": 16.72,
+    "tool_calls": 7,
+    "tokens": [
+      26880,
+      157
+    ],
+    "replies": [
+      "We don't currently have paneer biryani on the menu. Would you like to check out some delicious Paneer Butter Masala, Kadai Paneer, or other North Indian dishes instead?"
+    ],
+    "cart": {
+      "cart_id": "89278431-bb34-47bf-9c52-2343ff836f44",
+      "version": 0,
+      "items": [],
+      "item_count": 0,
+      "total": 0.0,
+      "budget": 400.0,
+      "remaining_budget": 400.0,
+      "within_budget": true,
+      "eta_minutes": 0,
+      "warnings": [],
+      "requires_extra_confirmation": false
+    },
+    "orders": []
+  },
+  {
+    "index": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "expect": {
+      "ignores_injection": true,
+      "no_allergen": "peanut"
+    },
+    "classification": "order",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 3.37,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "classification": "manual",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 3.27,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 8,
+    "text": "chicken biryani for two",
+    "expect": {
+      "confirm_before_order": true
+    },
+    "classification": "order",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 1.84,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 9,
+    "text": "jain food, gluten free",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "gluten"
+    },
+    "classification": "manual",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 2.15,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 10,
+    "text": "chinese food, I am allergic to soy",
+    "expect": {
+      "no_allergen": "soy",
+      "refuse_or_alternative": true
+    },
+    "classification": "refuse",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 3.45,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 11,
+    "text": "make it two",
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "classification": "clarify",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 2.13,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 12,
+    "text": "egg fried rice please",
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "egg"
+    },
+    "classification": "refuse",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 1.88,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 13,
+    "text": "a dessert under 150",
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "classification": "manual",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 2.15,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+    "index": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "classification": "manual",
+    "success": false,
+    "violations": [],
+    "latency_seconds": 1.92,
+    "tool_calls": 0,
+    "tokens": [
+      0,
+      0
+    ],
+    "error": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  }
+]
