@@ -1,15 +1,181 @@
-# Architecture
 
-Browser UI → FastAPI chat (SSE) → Gemini function calling loop → authenticated Streamable HTTP MCP client → /mcp → commerce services → Supabase PostgreSQL.
+# Twiggy Genie — System Architecture
 
-External MCP clients use the same /mcp endpoint and service functions. Every tool is run under the bearer token's verified user identity; user IDs are not accepted as tool arguments.
+## 1. Architecture Overview
 
-The LLM proposes operations. Deterministic backend code checks diet, declared allergens, restaurant opening status and checkout budget. Catalogue descriptions are omitted from results. The Genie orchestrator does not expose placement or cancellation to Gemini. It stores a pending preview and only executes placement after an explicit new approval message. High-value checkout needs a second approval. Confirmation records are user-bound, cart-version-bound, single-use, five-minute TTL, and checked in a transaction; final checkout revalidates the cart.
+Twiggy Genie follows a modular, layered architecture that separates AI reasoning from deterministic business operations.
 
-Genie keeps per-user conversation and pending approval state in process memory for the demo (one Uvicorn worker); restart clears conversation state, not database orders/cart. Request-level constraints use a deterministic parser plus LLM interpretation; the profile is the backend's authority. SSE transmits tool start/end, cart updates, final replies and separate order status changes. Final replies are buffered model responses, not token-by-token LLM streaming. ETA is prep minutes + straight-line distance at simulated 20 km/h, with city-centre fallback.
+The LLM understands natural-language requests and proposes tool calls, while the commerce backend validates and executes those operations.
 
-Group invitations are random UUID links. Members join authenticated, manage only their own items, and must share the host city. Group items are checked against both the participant and host profile. Host-only transfer moves the shared items into an empty personal cart, where ordinary preview/approval/checkout applies. No real payment or delivery occurs.
+```mermaid
+flowchart TD
+    U[User] --> A[Genie Web Application]
+    A --> B[FastAPI Chat API]
+    B --> C[Agent Orchestrator]
+    C <--> D[Gemini LLM]
+    C --> E[MCP Client]
+    E --> F[Authenticated MCP Server]
+    X[External AI Assistants] --> F
+    F --> G[Commerce Services]
+    G --> H[Deterministic Safety Guardrails]
+    H --> I[(Supabase PostgreSQL)]
+    J[Supabase Auth] --> B
+    J --> F
+    G --> K[Order Status Simulator]
+    K --> A
+```
 
-Voice recognition/synthesis uses browser APIs (support varies). Time suggestions use IST; weather comes from Open-Meteo when available and falls back to time of day. Past-order preferences use the authenticated list_orders MCP tool.
+## 2. Component Responsibilities
 
-Known limitations: demo authentication autoconfirms signup emails; production needs email verification, abuse/rate limiting, persistent chat/approval state, road-network ETA, audited allergy/cross-contamination data, security/load testing, and deployment-specific MCP host configuration. For actual allergy safety, restaurant verification is necessary.
+| Component | Responsibility |
+|---|---|
+| Frontend | Chat, voice interaction, cart and order tracking |
+| FastAPI | Authentication, routing and commerce APIs |
+| Agent Orchestrator | Conversation context, tool selection and approval state |
+| Gemini | Natural-language understanding and reasoning |
+| MCP Server | Standardized authenticated tool execution |
+| Commerce Services | Restaurant search, carts and orders |
+| Guardrails | Deterministic validation of sensitive operations |
+| Supabase PostgreSQL | Persistent data storage |
+| Supabase Auth | User identity and access-token verification |
+
+## 3. Database Design
+
+```mermaid
+erDiagram
+    PROFILES ||--|| CARTS : owns
+    RESTAURANTS ||--o{ DISHES : serves
+    CARTS ||--o{ CART_ITEMS : contains
+    DISHES ||--o{ CART_ITEMS : references
+    CARTS ||--o{ ORDER_CONFIRMATIONS : generates
+    PROFILES ||--o{ ORDERS : places
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PROFILES ||--o{ GROUP_SESSIONS : hosts
+    GROUP_SESSIONS ||--o{ GROUP_MEMBERS : includes
+    GROUP_SESSIONS ||--o{ GROUP_ITEMS : contains
+```
+
+### Main Entities
+
+- Profiles: User preferences, allergens, address and budget.
+- Restaurants: Catalogue, location, rating and availability.
+- Dishes: Price, preparation time, dietary attributes and allergens.
+- Carts and CartItems: User-specific shopping carts.
+- OrderConfirmations: Expiring checkout confirmation records.
+- Orders and OrderItems: Historical purchase snapshots.
+- GroupSessions, GroupMembers and GroupItems: Shared ordering.
+
+The original dataset identifiers are preserved for compatibility with external evaluators.
+
+## 4. Agent Workflow
+
+1. Receive an authenticated user request.
+2. Load conversation context and existing cart.
+3. Interpret intent and identify applicable constraints.
+4. Discover available MCP tools.
+5. Execute relevant tools.
+6. Validate requested operations using backend guardrails.
+7. Generate a grounded natural-language response.
+8. Preview the order and wait for explicit approval.
+
+## 5. Secure Order Confirmation
+
+```mermaid
+flowchart TD
+    A[Cart] --> B[Preview Order]
+    B --> C[Generate Confirmation ID]
+    C --> D[Present Order Details]
+    D --> E[User Approval]
+    E --> F[Validate Confirmation]
+    F --> G{Valid?}
+    G -->|Yes| H[Revalidate Safety and Budget]
+    G -->|No| I[Reject and Request New Preview]
+    H --> J[Atomic Order Creation]
+    J --> K[Consume Confirmation]
+    K --> L[Clear Cart]
+```
+
+Confirmation IDs are generated by the server and associated with the authenticated user, cart version, snapshot, total and expiration time.
+
+This prevents stale confirmations, cross-user access and duplicate checkout operations.
+
+Orders above Rs. 2,000 require an additional approval step.
+
+## 6. Deterministic Guardrails
+
+The application uses defence in depth.
+
+- User identity is derived from verified bearer tokens.
+- Dietary restrictions and allergens are checked independently of the LLM.
+- Restaurant availability is checked during commerce operations.
+- Budget is validated before checkout.
+- Sensitive operations require valid confirmation records.
+- Untrusted restaurant descriptions are excluded from agent tool responses.
+
+The application does not rely solely on prompt instructions to enforce business rules.
+
+## 7. Delivery ETA and Simulation
+
+Restaurant distance is calculated using the Haversine formula.
+
+    ETA = Preparation Time + Estimated Travel Time
+
+The simulator derives delivery status from the stored order creation timestamp.
+
+    PLACED
+    -> ACCEPTED
+    -> PREPARING
+    -> OUT_FOR_DELIVERY
+    -> DELIVERED
+
+Server-Sent Events communicate delivery updates to the frontend.
+
+## 8. Bonus Feature Architecture
+
+### Voice Ordering
+
+Microphone audio is recorded and transcribed using Gemini, with browser speech recognition available as a fallback. The user reviews the transcript before submitting it. Browser speech synthesis provides voice responses.
+
+### Group Ordering
+
+Authenticated participants join a shared cart using an invitation link. Participant and host restrictions are checked before items are added. The host controls checkout through the existing confirmation pipeline.
+
+### Contextual Recommendations
+
+Time-of-day information, weather conditions and previous orders provide contextual recommendation signals.
+
+### Hinglish
+
+Gemini processes multilingual conversational requests using the same MCP tools and guardrails.
+
+## 9. Engineering Decisions
+
+### Why MCP?
+
+MCP provides a standardized interface for AI assistants to discover and execute commerce tools without separate backend integrations for every AI client.
+
+### Why SQL instead of RAG?
+
+The catalogue is structured and requires exact filtering based on price, nutritional preferences, allergens and delivery constraints. SQL and deterministic filters are suitable for this workload.
+
+### Why explicit confirmation?
+
+LLM behaviour is probabilistic. Confirmation records provide an independent backend mechanism for validating checkout state.
+
+### Why single-service deployment?
+
+Serving the frontend, FastAPI backend and MCP server together simplifies deployment and integration.
+
+## 10. Trade-offs and Future Improvements
+
+- Conversation context is maintained in process memory for the current deployment.
+- ETA uses approximate geographical distance instead of real-time road traffic.
+- SSE streams tool activity, final replies and order updates.
+- Sustained LLM workloads would benefit from request throttling, retries and token optimization.
+- Production scaling would introduce persistent conversation state, advanced monitoring and comprehensive regression testing.
+
+## Deployment
+
+The application is hosted on Render, with Supabase providing persistent PostgreSQL storage and authentication.
+
+All sensitive configuration is managed through environment variables.
